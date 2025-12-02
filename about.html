@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About | Virtual Maestro</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="About Virtual Maestro and VMware consultant Abhijeet Deshmukh.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-container">
+      <div class="logo" data-animate>
+        <a href="index.html">Virtual<span>Maestro</span></a>
+      </div>
+      <nav class="main-nav" data-animate data-animate-delay="1">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="about.html" class="active">About</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Page Hero -->
+    <section class="page-hero">
+      <div class="container page-hero-grid">
+        <div data-animate>
+          <h1>About Virtual Maestro</h1>
+          <p class="lead">
+            VMware consulting and training led by Abhijeet Deshmukh – combining deep technical expertise with
+            a practical, outcomes-first approach.
+          </p>
+        </div>
+        <div class="page-hero-avatar" data-animate data-animate-delay="1">
+          <!-- Placeholder avatar / graphic block -->
+          <div class="avatar-circle">
+            <div class="avatar-initials">AD</div>
+          </div>
+          <p class="muted small center">
+            Replace this graphic with a professional headshot when ready.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bio / Story -->
+    <section class="section section-light">
+      <div class="container about-grid">
+        <div data-animate>
+          <h2 class="section-title">Hi, I’m Abhijeet</h2>
+          <p>
+            I’m a VMware consultant and trainer with hands-on experience designing, implementing and troubleshooting
+            VMware environments for organizations of different sizes and maturity levels.
+          </p>
+          <p>
+            Over the years, I’ve worked with vSphere, NSX, vSAN and related technologies across a range of scenarios –
+            from greenfield architectures and migrations to critical incident troubleshooting and performance tuning.
+          </p>
+          <p>
+            Virtual Maestro began as a way to share technical content and real-world lessons with the community.
+            Today, it has evolved into a consulting practice focused on helping teams run VMware platforms
+            that are stable, secure and aligned with business goals.
+          </p>
+        </div>
+
+        <aside class="card" data-animate data-animate-delay="1">
+          <h3>Areas of Focus</h3>
+          <ul class="card-list">
+            <li>vSphere, ESXi &amp; vCenter architectures</li>
+            <li>NSX network virtualization design</li>
+            <li>vSAN &amp; storage architectures</li>
+            <li>Performance analysis &amp; troubleshooting</li>
+            <li>Automation – PowerCLI, PowerShell, Python</li>
+          </ul>
+          <h3>Certifications &amp; Highlights</h3>
+          <p class="muted small">
+            Add your VMware certifications (e.g., VCP-DCV, etc.), speaking engagements,
+            community work or content highlights here to build additional trust.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Principles / How You Work -->
+    <section class="section section-alt">
+      <div class="container">
+        <h2 class="section-title center" data-animate>How I Work</h2>
+        <div class="grid-3">
+          <div class="card" data-animate>
+            <h3>Collaborative</h3>
+            <p>
+              I work closely with your team, aligning recommendations with your constraints, standards
+              and long-term roadmap – not just idealized best practices.
+            </p>
+          </div>
+          <div class="card" data-animate data-animate-delay="1">
+            <h3>Transparent</h3>
+            <p>
+              Expect clear communication, structured documentation and no “black box” consulting.
+              You’ll always know what is changing and why.
+            </p>
+          </div>
+          <div class="card" data-animate data-animate-delay="2">
+            <h3>Enablement-Focused</h3>
+            <p>
+              Every engagement includes knowledge transfer so your team is more equipped
+              to operate and troubleshoot the environment going forward.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section section-accent">
+      <div class="container cta-grid">
+        <div data-animate>
+          <h2>Let’s Talk About Your VMware Environment</h2>
+          <p>
+            Whether you’re planning a major upgrade, dealing with performance issues or simply want a second opinion
+            on your design, I’d be happy to discuss how I can help.
+          </p>
+        </div>
+        <div class="cta-actions" data-animate data-animate-delay="1">
+          <a href="contact.html" class="btn btn-primary btn-block">Contact Me</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="logo footer-logo">
+          <a href="index.html">Virtual<span>Maestro</span></a>
+        </div>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul class="footer-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="muted">&copy; <span id="year"></span> Virtual Maestro.</p>
+      </div>
+    </div>
+
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+    <!-- Scroll animation script -->
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        const animated = document.querySelectorAll('[data-animate]');
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('animate-in');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.2 });
+
+        animated.forEach(el => observer.observe(el));
+      });
+    </script>
+  </footer>
+</body>
+</html>

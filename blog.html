@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Blog & Technical Articles | Virtual Maestro</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Virtual Maestro blog and VMware technical articles.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-container">
+      <div class="logo" data-animate>
+        <a href="index.html">Virtual<span>Maestro</span></a>
+      </div>
+      <nav class="main-nav" data-animate data-animate-delay="1">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="about.html">About</a>
+        <a href="blog.html" class="active">Blog</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Page Hero -->
+    <section class="page-hero">
+      <div class="container page-hero-grid">
+        <div data-animate>
+          <h1>Blog &amp; Technical Articles</h1>
+          <p class="lead">
+            Deep-dive VMware content including vSphere, NSX, vSAN, troubleshooting and automation –
+            hosted on the Virtual Maestro WordPress blog.
+          </p>
+          <p>
+            Use the button below to visit the main blog, or jump directly to featured articles.
+          </p>
+          <div class="hero-actions">
+            <a href="https://virtualmaestro.in" class="btn btn-primary" target="_blank" rel="noopener">
+              Go to WordPress Blog
+            </a>
+          </div>
+        </div>
+        <div class="page-hero-graphic" data-animate data-animate-delay="1">
+          <div class="stacked-bars">
+            <div class="bar bar-1"></div>
+            <div class="bar bar-2"></div>
+            <div class="bar bar-3"></div>
+            <div class="bar-label">Guides • Labs • Best Practices</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Articles (link out to WordPress) -->
+    <section class="section section-light">
+      <div class="container">
+        <h2 class="section-title center" data-animate>Featured Articles</h2>
+        <p class="section-intro center" data-animate data-animate-delay="1">
+          Update these titles and links to match your actual posts on
+          <strong>virtualmaestro.in</strong>.
+        </p>
+
+        <div class="grid-3 blog-grid">
+          <article class="card blog-card" data-animate>
+            <h3>vSphere Performance &amp; ESXTOP Deep Dive</h3>
+            <p>
+              Learn how to interpret ESXTOP metrics and use them to troubleshoot performance
+              issues in real-world VMware environments.
+            </p>
+            <a href="https://virtualmaestro.in" target="_blank" rel="noopener" class="blog-link">
+              Read on WordPress &rarr;
+            </a>
+          </article>
+
+          <article class="card blog-card" data-animate data-animate-delay="1">
+            <h3>Designing Resilient vSAN &amp; Storage Architectures</h3>
+            <p>
+              Key design considerations, trade-offs and patterns when building storage for
+              demanding VMware workloads on vSAN.
+            </p>
+            <a href="https://virtualmaestro.in" target="_blank" rel="noopener" class="blog-link">
+              Read on WordPress &rarr;
+            </a>
+          </article>
+
+          <article class="card blog-card" data-animate data-animate-delay="2">
+            <h3>Automation with PowerCLI &amp; PowerShell</h3>
+            <p>
+              Practical scripts and patterns to automate day-to-day VMware operations
+              and reduce manual effort.
+            </p>
+            <a href="https://virtualmaestro.in" target="_blank" rel="noopener" class="blog-link">
+              Read on WordPress &rarr;
+            </a>
+          </article>
+        </div>
+
+        <div class="center section-cta" data-animate data-animate-delay="2">
+          <a href="https://virtualmaestro.in" class="btn btn-outline" target="_blank" rel="noopener">
+            Browse All Articles on virtualmaestro.in
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="logo footer-logo">
+          <a href="index.html">Virtual<span>Maestro</span></a>
+        </div>
+        <p class="muted">
+          VMware consulting, design, troubleshooting &amp; training.
+        </p>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul class="footer-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p class="muted">
+          Email: <a href="mailto:youremail@virtualmaestro.in">youremail@virtualmaestro.in</a>
+        </p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p class="muted">&copy; <span id="year"></span> Virtual Maestro. All rights reserved.</p>
+    </div>
+
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+    <!-- Scroll animation script -->
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        const animated = document.querySelectorAll('[data-animate]');
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('animate-in');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.2 });
+
+        animated.forEach(el => observer.observe(el));
+      });
+    </script>
+  </footer>
+</body>
+</html>
